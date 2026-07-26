@@ -1,6 +1,7 @@
 <?php
 // Transparent header over homepage hero, solid on scroll.
-// Redesign: centered logo (white -> black), burger nav on the left, icon-only search + modern cart icon on the right.
+// Redesign: centered logo (white -> black), horizontal pill nav (matches the nav style already used
+// on inner pages like /shop/), icon-only search + modern cart icon on the right.
 add_action('wp_footer', function () {
     if (is_admin() || !is_front_page()) return;
 ?>
@@ -14,13 +15,15 @@ body.home header.elementor-location-header .elementor-element-00969eb .e-con-inn
 body.home header.elementor-location-header .elementor-element-8da3c0d{position:absolute !important;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;margin:0 !important}
 body.home header.elementor-location-header .elementor-element-8da3c0d img{filter:brightness(0) invert(1);transition:filter .3s ease}
 body.home header.elementor-location-header.norla-header-scrolled .elementor-element-8da3c0d img{filter:brightness(0)}
-body.home header.elementor-location-header .elementor-element-ad99817 nav.elementor-nav-menu__container{display:none !important}
-body.home header.elementor-location-header .elementor-element-ad99817 .elementor-menu-toggle{display:flex !important;color:#fff;transition:color .3s ease}
+/* Let the nav show horizontally on desktop just like /shop/, /contact-us/, etc. do already
+   (Elementor's own responsive default) — only style link color + pill shape for the overlay look.
+   The current-page pink pill (already used site-wide) is left untouched via :not(.current-menu-item). */
+body.home header.elementor-location-header .elementor-element-ad99817 nav.elementor-nav-menu__container .elementor-nav-menu>li:not(.current-menu-item)>a{color:#fff !important;transition:color .3s ease}
+body.home header.elementor-location-header.norla-header-scrolled .elementor-element-ad99817 nav.elementor-nav-menu__container .elementor-nav-menu>li:not(.current-menu-item)>a{color:#1a1a2e !important}
+body.home header.elementor-location-header .elementor-element-ad99817 nav.elementor-nav-menu__container .elementor-nav-menu>li>a{border-radius:20px;padding:7px 16px !important}
+body.home header.elementor-location-header .elementor-element-ad99817 .elementor-menu-toggle{color:#fff;transition:color .3s ease}
 body.home header.elementor-location-header.norla-header-scrolled .elementor-element-ad99817 .elementor-menu-toggle{color:#000}
 body.home header.elementor-location-header .elementor-element-ad99817 .elementor-menu-toggle svg{fill:currentColor !important}
-body.home header.elementor-location-header .elementor-element-ad99817 nav.elementor-nav-menu__container.norla-nav-open{display:block !important;position:absolute;top:100%;left:0;background:#fff;box-shadow:0 10px 25px rgba(0,0,0,.12);padding:10px 0;min-width:230px;border-radius:8px;margin-top:10px}
-body.home header.elementor-location-header .elementor-element-ad99817 nav.elementor-nav-menu__container.norla-nav-open ul.elementor-nav-menu{display:flex !important;flex-direction:column}
-body.home header.elementor-location-header .elementor-element-ad99817 nav.elementor-nav-menu__container.norla-nav-open ul.elementor-nav-menu a{color:#333 !important;padding:10px 22px !important}
 body.home header.elementor-location-header .elementor-element-d09b5a9{max-width:0;opacity:0;overflow:hidden;pointer-events:none;transition:max-width .3s ease,opacity .3s ease;display:flex !important;align-items:center}
 body.home header.elementor-location-header .elementor-element-d09b5a9.norla-search-open{max-width:260px;opacity:1;pointer-events:auto;margin-inline-end:8px}
 .norla-search-toggle{background:none;border:0;padding:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:inherit}
@@ -43,19 +46,6 @@ document.addEventListener('DOMContentLoaded', function(){
     }
     window.addEventListener('scroll', toggleHeaderState, {passive:true});
     toggleHeaderState();
-
-    var navToggle = header.querySelector('.elementor-element-ad99817 .elementor-menu-toggle');
-    var navContainer = header.querySelector('.elementor-element-ad99817 nav.elementor-nav-menu__container');
-    if (navToggle && navContainer) {
-        navToggle.addEventListener('click', function(){
-            navContainer.classList.toggle('norla-nav-open');
-        });
-        document.addEventListener('click', function(e){
-            if (!navContainer.contains(e.target) && !navToggle.contains(e.target)) {
-                navContainer.classList.remove('norla-nav-open');
-            }
-        });
-    }
 
     var searchWrap = header.querySelector('.elementor-element-d09b5a9');
     if (searchWrap && !header.querySelector('.norla-search-toggle')) {
