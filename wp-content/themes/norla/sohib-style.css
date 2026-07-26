@@ -1,0 +1,64 @@
+/* notices bar style */
+.woocommerce-notices-wrapper {
+	max-width: 1140px;
+    margin: 30px auto 20px !important 
+}
+
+@media only screen and (max-width: 768px) {
+	.woocommerce-notices-wrapper {
+		padding: 0 10px !important
+	}
+}
+
+.woocommerce-message, .woocommerce-info {
+	background: #fff;
+    margin: 0;
+    border-radius: 20px;
+    box-shadow: 0 0 15px #00000020
+}
+
+/* quantity buttons style */
+.quantity {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+	width: 100% !important;
+    max-width: 120px !important;
+    height: 45px;
+    background: #e1e1e1;
+    border-radius: 50px;
+    overflow: hidden;
+	margin: 0
+}
+.quantity .minus, .quantity .plus{
+    border: 0 !important;
+    box-shadow: none;
+    padding: 10px 5px;
+	font-weight: 700 !important;
+    color: var(--ast-global-color-3) !important;
+    transition: .2s ease 
+}
+.woocommerce-js .quantity .plus{
+	margin-right: 0 !important
+}
+.quantity .minus:hover, .quantity .plus:hover{
+    background: var(--ast-global-color-0) !important;
+    color: var(--ast-global-color-4) !important 
+}
+.quantity input{
+    height: 24px;
+    width: 24px;
+    border: none !important;
+    background: transparent !important;
+    text-align: center;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    color: #222;
+    box-shadow: none !important;
+    padding: 0 !important;
+    -moz-appearance: textfield 
+}
+.quantity input::-webkit-outer-spin-button, .quantity input::-webkit-inner-spin-button{
+    -webkit-appearance: none;
+    margin: 0 
+}
